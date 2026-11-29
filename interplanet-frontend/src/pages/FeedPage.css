@@ -3,16 +3,14 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
+  position: relative;
+  overflow: hidden;
 }
 
 /* Фоновое видео на всю высоту, под содержимым ленты */
 .videoBg {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 428px;
-  height: 100vh;
+  position: absolute;
+  inset: 0;
   z-index: 0;
   background: #000;
   overflow: hidden;
@@ -41,6 +39,9 @@
   justify-content: flex-end;
   gap: 12px;
   padding: 0 10px 10px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
 .headerBlock {
@@ -204,4 +205,156 @@
 .infoValue {
   color: #fff;
   font-weight: 500;
+}
+
+
+.feedLikeBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: white;
+}
+
+.feedLikeBtn:hover,
+.feedLikeBtn:active {
+  background: transparent !important;
+  border: none !important;
+}
+
+.feedLikeBtn.liked .likeIcon {
+  filter: brightness(1.4);
+}
+
+
+.btn.feedLikeBtn {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.btn.feedLikeBtn:hover,
+.btn.feedLikeBtn:focus,
+.btn.feedLikeBtn:active {
+    background: transparent;
+    border: none;
+    color: #fff;
+    box-shadow: none;
+}
+
+.btn.feedLikeBtn .likeIcon {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.btn.feedLikeBtn.liked .likeIcon {
+    filter: brightness(1.4);
+}
+
+/* Планшет / ноутбук */
+@media (min-width: 768px) {
+  .bottomSection {
+    padding: 0 20px 24px;
+  }
+
+  .feedTitle {
+    font-size: 38px;
+  }
+
+  .descriptionText,
+  .infoRow {
+    font-size: 22px;
+  }
+
+  .iconsBlock {
+    right: 30px;
+    bottom: 130px;
+  }
+}
+
+/* Узкие телефоны */
+@media (max-width: 400px) {
+  .feedTitle {
+    font-size: 22px;
+  }
+
+  .descriptionText,
+  .infoRow {
+    font-size: 15px;
+  }
+
+  /* описание и блок с расстоянием друг под другом */
+  .contentBlock {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .infoBlock {
+    width: 100%;
+    box-sizing: border-box;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+  }
+}
+
+/* Телефон в горизонтальном положении */
+@media (max-height: 500px) and (orientation: landscape) {
+  .feedContent {
+    margin-top: 10px;
+  }
+
+  .feedTitle {
+    font-size: 20px;
+    line-height: 1.5;
+  }
+
+  .descriptionText {
+    -webkit-line-clamp: 1;
+  }
+
+  .iconsBlock {
+    bottom: 70px;
+  }
+}
+
+.mockNotice {
+  text-align: center;
+  font-size: 13px;
+  color: #bbb;
+  padding: 4px 10px;
+}
+
+/* Лайк и «Далее» в потоке: стоят над описанием и ничего не перекрывают */
+.headerBlock {
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.iconsBlock {
+  position: static;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Блоки полностью чёрные (для светлых видео вместо серого) */
+.feedTitle,
+.description,
+.infoBlock {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+/* Телефон в горизонтальном положении: лайк и стрелка в ряд */
+@media (max-height: 500px) and (orientation: landscape) {
+  .iconsBlock {
+    flex-direction: row;
+    gap: 8px;
+  }
 }

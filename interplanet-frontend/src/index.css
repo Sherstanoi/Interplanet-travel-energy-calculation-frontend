@@ -9,9 +9,12 @@ body {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-rows: 1fr 12%;
+  /* страница + нижний navbar по высоте содержимого */
+  grid-template-rows: minmax(0, 1fr) auto;
   height: 100vh;
-  max-width: 430px;
+  height: 100dvh;
+  width: 100%;
+  max-width: 1200px;
   margin: 0 auto;
   box-sizing: border-box;
   border-left: 2px solid #aaa;
@@ -21,8 +24,48 @@ body {
   line-height: normal;
 }
 
+/* На телефонах рамки по бокам не нужны */
+@media (max-width: 480px) {
+  .appShell {
+    border-left: 0;
+    border-right: 0;
+  }
+}
+
 .appContent {
   min-height: 0;
   display: flex;
   flex-direction: column;
+}
+
+.loadingOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+
+    background: rgba(0, 0, 0, 0.72);
+
+    color: white;
+    font-size: 16px;
+
+    cursor: wait;
+}
+
+/* Чёрный фон везде, чтобы по краям не просвечивало белое */
+html,
+body,
+#root {
+  background: #000;
+  min-height: 100%;
+}
+
+.appShell {
+  background: #000;
 }

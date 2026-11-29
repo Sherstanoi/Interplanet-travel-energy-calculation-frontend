@@ -1,3 +1,10 @@
+
+.pairCardWrapper {
+  position: relative;
+  display: block;
+  height: 100%;
+}
+
 .pairLink {
   display: block;
   height: 100%;
@@ -5,7 +12,6 @@
   color: inherit;
 }
 
-/* Белая скруглённая карточка из ЛР1, настроенная переменными Bootstrap Card */
 .pairCard {
   --bs-card-border-width: 0;
   --bs-card-border-radius: 22px;
@@ -14,6 +20,7 @@
   --bs-card-spacer-y: 15px;
   --bs-card-bg: #fff;
   --bs-card-title-color: #262533;
+
   height: 100%;
   min-height: 320px;
   text-align: left;
@@ -56,6 +63,12 @@
   font-weight: bold;
 }
 
+.pairFooter img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
 .pairColon {
   font-size: 30px;
   font-weight: bold;
@@ -65,4 +78,71 @@
 .pairLikes {
   font-size: 28px;
   font-weight: bold;
+}
+
+/* Кнопка удаления */
+
+.delete-card-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.65);
+  border: none;
+  border-radius: 50%;
+
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.delete-card-button:hover {
+  background: rgba(180, 0, 0, 0.85);
+  transform: scale(1.08);
+}
+
+.delete-card-button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .pairImage {
+    height: 180px;
+  }
+}
+
+@media (max-width: 400px) {
+  .pairCard {
+    --bs-card-spacer-x: 10px;
+    --bs-card-spacer-y: 10px;
+    min-height: 260px;
+  }
+
+  .pairImage {
+    height: 110px;
+    margin-bottom: 10px;
+  }
+
+  .pairTitle {
+    font-size: 16px;
+  }
+
+  .pairInfo {
+    font-size: 13px;
+  }
+
+  .pairLikes {
+    font-size: 22px;
+  }
 }

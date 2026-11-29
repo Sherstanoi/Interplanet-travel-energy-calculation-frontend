@@ -1,12 +1,14 @@
 import type { PlanetPair } from './types'
 
+import { asset } from '../modules/media'
+
 export const PLANET_PAIRS_MOCK: PlanetPair[] = [
   {
     id: 1,
     name: 'Земля – Проксима Центавра b',
     description: 'Ближайшая к Солнцу экзопланета в зоне обитаемости.',
     status: 'published',
-    photo_url: '/img/image.jpg',
+    photo_url: asset('img/image.jpg'),
     video_url: '',
     distance: 4,
     period: 120,
@@ -34,7 +36,7 @@ export const PLANET_PAIRS_MOCK: PlanetPair[] = [
     name: 'Земля – Тау Кита',
     description: 'Солнцеподобная звезда с несколькими кандидатами в планеты.',
     status: 'published',
-    photo_url: '/img/image.jpg',
+    photo_url: asset('img/image.jpg'),
     video_url: '',
     distance: 12,
     period: 450,

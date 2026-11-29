@@ -48,3 +48,61 @@
   opacity: 1;
   background-color: #fff;
 }
+
+
+.tabBar .nav-link {
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.tabBar .navLabel {
+    font-size: 11px;
+    line-height: 1;
+    color: #aaa;
+    text-align: center;
+}
+
+.tabBar .nav-link.active .navLabel {
+    color: #6200ea;
+}
+
+.tabBar button.nav-link {
+    border: none;
+    color: inherit;
+    font-family: inherit;
+}
+
+
+/* Отступ под «жестовую полосу» iPhone в режиме приложения */
+.tabBar {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (max-width: 480px) {
+  .tabBar {
+    --bs-navbar-padding-x: 8px;
+  }
+
+  .tabBar .navbar-nav {
+    gap: 6px;
+  }
+
+  .tabBar .nav-link {
+    height: 64px;
+    border-radius: 16px;
+  }
+
+  .tabBar .navLabel {
+    font-size: 10px;
+  }
+}
+
+/* Телефон в горизонтальном положении: панель ниже */
+@media (max-height: 500px) {
+  .tabBar .nav-link {
+    height: 48px;
+    flex-direction: row;
+    gap: 6px;
+  }
+}

@@ -193,3 +193,33 @@
 .filterSelect option:checked {
   background-color: #fff;
 }
+
+
+.btn.applyBtn {
+    --bs-btn-bg: #6200ea;
+    --bs-btn-border-color: #6200ea;
+    --bs-btn-hover-bg: #5000c7;
+    --bs-btn-hover-border-color: #5000c7;
+    --bs-btn-active-bg: #5000c7;
+    --bs-btn-active-border-color: #5000c7;
+
+    border-radius: 15px;
+    font-weight: 700;
+}
+
+.sliderRow,
+#filter-panel {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+@media (max-width: 360px) {
+  .sliderLabel {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+
+  .sliderValue {
+    font-size: 13px;
+  }
+}

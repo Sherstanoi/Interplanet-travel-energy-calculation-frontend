@@ -1,199 +1,342 @@
-/* Как `*` в create_style.css (reset + шрифт + цвет), специфичность 0 */
-:where(.createPage),
-:where(.createPage) * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Exo 2', sans-serif;
-    color: #262533;
+
+.createPage,
+.createPage * {
+  box-sizing: border-box;
+  font-family: 'Exo 2', sans-serif;
 }
 
 .createPage {
-    flex: 1;
-    min-height: 0;
-    background-color: #000;
-    padding: 10px 20px 20px;
-    overflow-y: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    display: flex;
-    flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background-color: #000;
+  padding: 20px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  color: #fff;
 }
 
 .createPage::-webkit-scrollbar {
-    display: none;
+  display: none;
 }
 
-.createPage form {
-    flex: 1;
-    display: flex;
+.createPageContent {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.createPageHeader {
+  margin-bottom: 25px;
+}
+
+.createPageHeader h2 {
+  margin: 0 0 15px;
+  color: #fff;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.createSteps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #777;
+}
+
+.createSteps span.active {
+  color: #a477ff;
+  font-weight: 700;
+}
+
+.createSteps span.completed {
+  color: #77c58d;
+}
+
+.stepSeparator {
+  color: #555;
+}
+
+.createError {
+  margin-bottom: 20px;
+}
+
+/* Название карточки */
+
+.fields-section-top {
+  margin-bottom: 25px;
+}
+
+.draftName {
+  margin-bottom: 25px;
+}
+
+.draftLabel {
+  color: #aaa;
+  font-size: 15px;
+}
+
+.draftName h3 {
+  color: #fff;
+  font-size: 22px;
+  margin-top: 6px;
+}
+
+/* Медиафайлы */
+
+.media-section {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.media-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.media-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.file-label {
+  display: block;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: #aaa;
+  letter-spacing: 0.3px;
+}
+
+.file-input {
+  min-width: 0;
+  color: #fff;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.file-input::file-selector-button {
+  background: #222;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 30px;
+  padding: 6px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-right: 12px;
+}
+
+.file-input::file-selector-button:hover {
+  background: #333;
+  border-color: #6200ea;
+}
+
+.preview-box {
+  background: transparent;
+  border: 2px solid #555;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  align-self: center;
+  width: 100%;
+  overflow: hidden;
+}
+
+.preview-photo {
+  max-width: 320px;
+  min-height: 180px;
+}
+
+.preview-video {
+  max-width: 320px;
+  min-height: 180px;
+}
+
+.preview-box img,
+.preview-box video {
+  max-width: 96%;
+  max-height: 320px;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+
+.preview-box video {
+  width: 100%;
+}
+
+/* Поля публикации */
+
+.fields-section {
+  margin-top: 30px;
+}
+
+.field-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.field-label {
+  width: 180px;
+  flex-shrink: 0;
+  font-size: 17px;
+  font-weight: 500;
+  color: #aaa;
+  letter-spacing: 0.3px;
+  margin: 0;
+}
+
+.field-value {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #333;
+  border-radius: 0;
+  padding: 12px 10px;
+  font-size: 17px;
+  color: #fff;
+  outline: none;
+  font-weight: 400;
+  box-shadow: none;
+}
+
+.field-value::placeholder {
+  color: #555;
+}
+
+.field-value:focus {
+  background: transparent;
+  color: #fff;
+  border-bottom-color: #6200ea;
+  box-shadow: none;
+}
+
+.textarea-group {
+  align-items: flex-start;
+}
+
+.textarea-value {
+  resize: vertical;
+  min-height: 100px;
+  padding: 10px;
+  line-height: 1.5;
+  font-family: inherit;
+}
+
+/* Кнопка */
+
+.createActions {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+  padding-bottom: 30px;
+}
+
+.submit-btn {
+  min-width: 220px;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  background: #6200ea;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: #7b2cff;
+}
+
+.submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 600px) {
+  .createPage {
+    padding: 15px;
+  }
+
+  .createPageHeader h2 {
+    font-size: 22px;
+  }
+
+  .media-header {
+    align-items: flex-start;
     flex-direction: column;
-    min-height: 100%;
-}
+  }
 
-.createPage .media-section {
-    display: flex;
+  .field-group {
+    align-items: stretch;
     flex-direction: column;
-    gap: 20px;
+    gap: 5px;
+  }
+
+  .field-label {
+    width: 100%;
+  }
+
+  .field-value {
+    width: 100%;
+  }
+
+  .preview-photo,
+  .preview-video {
+    max-width: 100%;
+  }
+
+  .submit-btn {
+    width: 100%;
+  }
 }
 
-.createPage .media-item {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
+/* Ноутбук: фото и видео рядом */
+@media (min-width: 992px) {
+  .createPage {
+    padding: 30px 40px;
+  }
 
-.createPage .media-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
+  .media-section {
+    flex-direction: row;
+    gap: 30px;
+  }
 
-.createPage .file-label {
-    font-size: 18px;
-    font-weight: 500;
-    color: #aaa;
-    letter-spacing: 0.3px;
-    flex-shrink: 0;
-}
-
-.createPage .file-input {
+  .media-item {
     flex: 1;
     min-width: 0;
-    color: #fff;
-    background: transparent;
-    border: none;
-    font-size: 14px;
-    cursor: pointer;
-    padding: 4px 0;
+  }
+
+  .preview-photo,
+  .preview-video {
+    max-width: 100%;
+  }
 }
 
-.createPage .file-input::file-selector-button {
-    background: #222;
-    color: #fff;
-    border: 1px solid #444;
-    border-radius: 30px;
-    padding: 6px 18px;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: 0.2s;
-    margin: 0 12px 0 0;
-}
+/* Очень узкие экраны */
+@media (max-width: 360px) {
+  .createSteps {
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
 
-.createPage .file-input::file-selector-button:hover {
-    background: #333;
-    border-color: #6200ea;
-}
-
-.createPage .preview-box {
-    background: transparent;
-    border: 2px solid #555;
-    border-radius: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    align-self: center;
-    width: 100%;
-}
-
-.createPage .preview-photo {
-    max-width: 150px;
-    aspect-ratio: 1 / 1;
-}
-
-.createPage .preview-video {
-    max-width: 130px;
-    aspect-ratio: 9 / 13;
-}
-
-.createPage .preview-box img,
-.createPage .preview-box video {
-    max-width: 92%;
-    max-height: 92%;
-    object-fit: contain;
-    display: block;
-    border-radius: 8px;
-}
-
-.createPage .fields-section {
-    margin-top: auto;
-    padding-top: 24px;
-}
-
-.createPage .field-group {
-    display: flex;
-    align-items: center;
-    margin-bottom: 10px;
-}
-
-.createPage .field-label {
-    width: 150px;
-    font-size: 18px;
-    font-weight: 500;
-    color: #aaa;
-    flex-shrink: 0;
-    letter-spacing: 0.3px;
-}
-
-.createPage .field-value {
-    flex: 1;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid #333;
-    padding: 12px 0 12px 10px;
-    font-size: 18px;
-    color: #fff;
-    outline: none;
-    font-weight: 400;
-}
-
-.createPage .field-value::placeholder {
-    color: #555;
-}
-
-.createPage .field-value:focus {
-    border-bottom-color: #6200ea;
-}
-
-.createPage .textarea-group {
-    align-items: flex-start;
-}
-
-.createPage .textarea-value {
-    resize: vertical;
-    min-height: 80px;
-    border-bottom: 1px solid #333;
-    padding: 10px;
-    line-height: 1.5;
-    font-family: inherit;
-}
-
-.createPage .textarea-value:focus {
-    border-bottom-color: #6200ea;
-}
-
-/* Form.Control и Form.Label приводим к виду ЛР1 (перебиваем стили Bootstrap) */
-.createPage .file-label,
-.createPage .field-label {
-    margin: 0;
-}
-
-.createPage .file-input,
-.createPage .field-value {
-    border-radius: 0;
-    box-shadow: none;
-}
-
-.createPage .file-input:focus,
-.createPage .field-value:focus {
-    background: transparent;
-    color: #fff;
-    box-shadow: none;
-}
-
-.createPage .file-input:hover:not(:disabled):not([readonly])::file-selector-button {
-    background: #333;
-    border-color: #6200ea;
+  .file-input::file-selector-button {
+    padding: 6px 12px;
+    margin-right: 8px;
+  }
 }
